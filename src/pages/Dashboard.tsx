@@ -8,15 +8,17 @@ export const Dashboard: React.FC = () => {
   const [ranking, setRanking] = useState<Member[]>([]);
   const [posts, setPosts] = useState<Post[]>([]);
 
+  const API_BASE = import.meta.env.VITE_API_URL || 'https://td-cbackend-rser.vercel.app';
+
   useEffect(() => {
     // Fetch ranking
-    fetch('/api/ranking')
+    fetch(`${API_BASE}/api/ranking`)
       .then((res) => res.json())
       .then((data) => setRanking(data))
       .catch((err) => console.error('Failed to fetch ranking', err));
 
     // Fetch posts
-    fetch('/api/posts')
+    fetch(`${API_BASE}/api/posts`)
       .then((res) => res.json())
       .then((data) => setPosts(data))
       .catch((err) => console.error('Failed to fetch posts', err));

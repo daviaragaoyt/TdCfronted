@@ -12,8 +12,10 @@ export const AdminPanel: React.FC = () => {
   const [totalTickets, setTotalTickets] = useState(0);
   const [rouletteIndex, setRouletteIndex] = useState(0);
 
+  const API_BASE = import.meta.env.VITE_API_URL || 'https://td-cbackend-rser.vercel.app';
+
   useEffect(() => {
-    fetch('/api/ranking')
+    fetch(`${API_BASE}/api/ranking`)
       .then(res => res.json())
       .then(data => {
         setMembers(data);
@@ -30,7 +32,7 @@ export const AdminPanel: React.FC = () => {
     setWinner(null);
     
     try {
-      const response = await fetch('/api/raffle', { method: 'POST' });
+      const response = await fetch(`${API_BASE}/api/raffle`, { method: 'POST' });
       const data = await response.json();
       
       const realWinner = data.winner;
